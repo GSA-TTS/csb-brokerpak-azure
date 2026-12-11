@@ -1,0 +1,56 @@
+---
+version: 1
+name: csb-azure-subscription
+id: 86d0fb35-a6fa-485a-911e-2799f1f0efaa
+description: Draft EA subscription vending; disabled by default, automatic cancellation prohibited.
+display_name: Governed Azure Subscription (Draft)
+image_url: file://service-images/csb.png
+documentation_url: https://learn.microsoft.com/azure/cost-management-billing/manage/programmatically-create-subscription-enterprise-agreement
+support_url: https://azure.microsoft.com/support/
+provider_display_name: Microsoft Azure
+tags: [azure, subscription, draft]
+plan_updateable: false
+plans:
+- name: governed-sandbox
+  id: 0b5e4d99-15d6-47f0-b314-e765f38b7c73
+  display_name: Governed Sandbox (Draft)
+  description: Operator-approved EA subscription retained until separate teardown review.
+provision:
+  plan_inputs: []
+  user_inputs:
+  - field_name: subscription_name
+    type: string
+    details: Immutable subscription name and alias; unique within the tenant.
+    default: gsa-tts-sandbox
+    prohibit_update: true
+  computed_inputs:
+  - {name: billing_scope, type: string, default: '${config("tenancy.billing_scope")}', overwrite: true}
+  - {name: management_group, type: string, default: '${config("tenancy.management_group")}', overwrite: true}
+  - {name: owner, type: string, default: '${config("tenancy.owner")}', overwrite: true}
+  - {name: approval_reference, type: string, default: '${config("tenancy.approval_reference")}', overwrite: true}
+  - {name: live_enabled, type: string, default: '${config("tenancy.live_enabled")}', overwrite: true}
+  - {name: azure_tenant_id, type: string, default: '${config("azure.tenant_id")}', overwrite: true}
+  - {name: azure_subscription_id, type: string, default: '${config("azure.subscription_id")}', overwrite: true}
+  - {name: azure_client_id, type: string, default: '${config("azure.client_id")}', overwrite: true}
+  - {name: azure_client_secret, type: string, default: '${config("azure.client_secret")}', overwrite: true}
+  - {name: labels, type: object, default: '${json.marshal(request.default_labels)}', overwrite: true}
+  template_refs:
+    main: terraform/subscription/provision/main.tf
+    variables: terraform/subscription/provision/variables.tf
+    provider: terraform/subscription/provision/provider.tf
+    versions: terraform/subscription/provision/versions.tf
+    outputs: terraform/subscription/provision/outputs.tf
+  outputs:
+  - {field_name: subscription_id, type: string, details: New subscription ID.}
+  - {field_name: alias_id, type: string, details: Subscription alias resource ID.}
+  - {field_name: management_group, type: string, details: Approved management group.}
+  - {field_name: lifecycle_policy, type: string, details: Operator retention policy.}
+bind:
+  plan_inputs: []
+  user_inputs: []
+  computed_inputs: []
+  template: |
+    terraform {
+      required_version = ">= 1.11.8"
+    }
+  outputs: []

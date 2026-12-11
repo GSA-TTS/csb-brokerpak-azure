@@ -57,6 +57,11 @@ env_config_mapping:
   ARM_TENANT_ID: azure.tenant_id
   ARM_CLIENT_ID: azure.client_id
   ARM_CLIENT_SECRET: azure.client_secret
+  TENANCY_LIVE_ENABLED: tenancy.live_enabled
+  TENANCY_OWNER_REFERENCE: tenancy.owner
+  TENANCY_APPROVAL_REFERENCE: tenancy.approval_reference
+  AZURE_TENANCY_BILLING_SCOPE: tenancy.billing_scope
+  AZURE_TENANCY_MANAGEMENT_GROUP: tenancy.management_group
   MSSQL_DB_SERVER_CREDS: azure.mssql_db_server_creds
   MSSQL_DB_FOG_SERVER_PAIR_CREDS: azure.mssql_db_fog_server_pair_creds
 service_definitions:
@@ -65,3 +70,4 @@ service_definitions:
 - azure-mssql-db.yml
 - azure-mssql-db-failover-group.yml
 - azure-mssql-fog-run-failover.yml
+- azure-subscription.yml
